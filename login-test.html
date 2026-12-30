@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>가족여행 앱 · 로그인 테스트</title></head>
+<body><main><h1>Google 로그인 테스트</h1><p>이 페이지는 로그인과 로그아웃만 확인합니다. 여행 데이터는 읽지 않습니다.</p><p id="status" role="status">로그인 준비 중…</p><button id="login" disabled>Google로 로그인</button> <button id="logout" disabled>로그아웃</button></main>
+<script type="module">
+const status=document.getElementById('status'), login=document.getElementById('login'), logout=document.getElementById('logout');
+try {
+  const [appSdk, sdk] = await Promise.all([
+    import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
+    import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js')
+  ]);
+  const app=appSdk.initializeApp({apiKey:'AIzaSyC-mnsw1eOPSlaRpz1HTiCyWP8ouS-EDI8',authDomain:'family-trip-ff1e3.firebaseapp.com',projectId:'family-trip-ff1e3',appId:'1:843764917591:web:20191180c15769d8d54a12'});
+  const auth=sdk.initializeAuth(app,{persistence:sdk.inMemoryPersistence,popupRedirectResolver:sdk.browserPopupRedirectResolver});
+  await auth.authStateReady();
+  const render=()=>{const signedIn=Boolean(auth.currentUser);login.disabled=signedIn;logout.disabled=!signedIn;status.textContent=signedIn?'로그인 성공 · 여행 데이터는 읽지 않았습니다.':'로그아웃 상태';};
+  const run=async action=>{login.disabled=logout.disabled=true;try{await action();render();}catch(error){render();status.textContent='인증 실패: '+(error?.code||'알 수 없는 오류');}};
+  login.onclick=()=>run(()=>sdk.signInWithPopup(auth,new sdk.GoogleAuthProvider()));
+  logout.onclick=()=>run(()=>sdk.signOut(auth));
+  render();
+} catch(error) { status.textContent='로그인 준비 실패: '+(error?.code||'SDK 로드 오류'); }
+</script></body></html>
