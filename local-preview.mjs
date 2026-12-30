@@ -1,4 +1,4 @@
-// GATED PREVIEW & RACE-CONDITION FREE REDIRECT
+// GATED PREVIEW & POPUP AUTH WITH VALID API KEY
 import {mountPrivateApp} from './app.js';
 
 async function boot() {
@@ -16,11 +16,10 @@ async function boot() {
 
   if (!savedApiKey || !savedApiKey.startsWith('AIza')) {
     if (apiKeyGroup) apiKeyGroup.style.display = 'block';
-    return; // Stop boot until API key is provided
   }
 
   if (gate) gate.style.display = 'grid';
-  if (statusEl) statusEl.textContent = '인증 상태 확인 중…';
+  if (statusEl) statusEl.textContent = savedApiKey ? '인증 상태 확인 중…' : 'API Key를 입력하고 로그인해 주세요.';
 
   loginBtn.onclick = async () => {
     let apiKey = apiKeyInput ? apiKeyInput.value.trim() : '';
@@ -38,12 +37,14 @@ async function boot() {
     localStorage.setItem('family_trip_firebase_api_key', apiKey);
 
     loginBtn.disabled = true;
-    statusEl.textContent = 'Google 로그인 페이지로 이동 중…';
+    statusEl.textContent = 'Google 로그인 창을 여는 중…';
 
     try {
-      const [appSdk, authSdk] = await Promise.all([
+      const [appSdk, authSdk, data, core] = await Promise.all([
         import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
-        import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js')
+        import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'),
+        import('./data.mjs'),
+        import('./core.mjs')
       ]);
 
       const app = appSdk.initializeApp({
@@ -58,7 +59,8 @@ async function boot() {
         popupRedirectResolver: authSdk.browserPopupRedirectResolver
       });
 
-      await authSdk.signInWithRedirect(auth, new authSdk.GoogleAuthProvider());
+      await authSdk.signInWithPopup(auth, new authSdk.GoogleAuthProvider());
+      statusEl.textContent = '로그인 성공!';
     } catch (err) {
       statusEl.textContent = '로그인 오류: ' + (err?.message || '알 수 없는 오류');
       loginBtn.disabled = false;
@@ -69,68 +71,56 @@ async function boot() {
     }
   };
 
-  try {
-    const [appSdk, authSdk, data, core] = await Promise.all([
-      import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
-      import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'),
-      import('./data.mjs'),
-      import('./core.mjs')
-    ]);
-
-    const app = appSdk.initializeApp({
-      apiKey: savedApiKey,
-      authDomain: 'family-trip-ff1e3.firebaseapp.com',
-      projectId: 'family-trip-ff1e3',
-      appId: '1:843764917591:web:20191180c15769d8d54a12'
-    }, 'mainAppInit' + Date.now());
-    
-    const auth = authSdk.initializeAuth(app, {
-      persistence: authSdk.browserLocalPersistence,
-      popupRedirectResolver: authSdk.browserPopupRedirectResolver
-    });
-
-    await auth.authStateReady();
-
+  if (savedApiKey && savedApiKey.startsWith('AIza')) {
     try {
-      const result = await authSdk.getRedirectResult(auth);
-      if (result?.user) {
-        console.log('Redirect sign-in success:', result.user.email);
-      }
-    } catch (redirectErr) {
-      console.warn('Redirect result error:', redirectErr);
-      if (statusEl) statusEl.textContent = '로그인 오류: ' + redirectErr.message;
-    }
+      const [appSdk, authSdk, data, core] = await Promise.all([
+        import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'),
+        import('./data.mjs'),
+        import('./core.mjs')
+      ]);
 
-    let mountedController = null;
-    authSdk.onAuthStateChanged(auth, (user) => {
-      if (user) {
-        if (gate) gate.style.display = 'none';
-        if (!mountedController) {
-          const controller = new AbortController();
-          mountedController = controller;
-          mountPrivateApp(data, core, {signal: controller.signal});
+      const app = appSdk.initializeApp({
+        apiKey: savedApiKey,
+        authDomain: 'family-trip-ff1e3.firebaseapp.com',
+        projectId: 'family-trip-ff1e3',
+        appId: '1:843764917591:web:20191180c15769d8d54a12'
+      }, 'mainAppInit' + Date.now());
+      
+      const auth = authSdk.initializeAuth(app, {
+        persistence: authSdk.browserLocalPersistence,
+        popupRedirectResolver: authSdk.browserPopupRedirectResolver
+      });
+
+      await auth.authStateReady();
+
+      let mountedController = null;
+      authSdk.onAuthStateChanged(auth, (user) => {
+        if (user) {
+          if (gate) gate.style.display = 'none';
+          if (!mountedController) {
+            const controller = new AbortController();
+            mountedController = controller;
+            mountPrivateApp(data, core, {signal: controller.signal});
+          }
+        } else {
+          if (gate) {
+            gate.style.display = 'grid';
+            if (statusEl) statusEl.textContent = '';
+          }
+          if (mountedController) {
+            mountedController.abort();
+            mountedController = null;
+          }
         }
-      } else {
-        if (gate) {
-          gate.style.display = 'grid';
-          if (statusEl) statusEl.textContent = '';
-        }
-        if (mountedController) {
-          mountedController.abort();
-          mountedController = null;
-        }
-      }
-    });
-  } catch (e) {
-    console.error('Auth boot error:', e);
-    if (gate) gate.style.display = 'grid';
-    if (statusEl) statusEl.textContent = '초기화 오류: ' + e.message;
-    localStorage.removeItem('family_trip_firebase_api_key');
-    if (apiKeyGroup) apiKeyGroup.style.display = 'block';
+      });
+    } catch (e) {
+      console.error('Auth boot error:', e);
+    }
   }
 }
 
 boot().catch(err => {
   console.error(err);
-  document.getElementById('notice').textContent = '초기화실패: ' + err.message;
+  document.getElementById('notice').textContent = '초기화 실패: ' + err.message;
 });
