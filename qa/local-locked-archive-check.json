@@ -1,0 +1,18 @@
+{
+  "model": "qwen3.5-hermes:9b",
+  "endpoint": "loopback Ollama",
+  "tool_executed": true,
+  "facts": {
+    "archive_bytes": 534,
+    "members": [
+      "index.html"
+    ],
+    "crc_ok": true,
+    "script_elements": false,
+    "remote_urls": false,
+    "private_data_module_reference": false,
+    "authentication_not_implemented": true
+  },
+  "summary": "제공된 아카이브는 `index.html` 파일 하나만 포함하고 있으며 총 534 바이트의 크기를 가집니다. CRC 검증은 통과했습니다. 스크립트 요소, 원격 URL, 또는 비공개 데이터 모듈 참조가 포함되어 있지 않으며, 인증 기능이 구현되지 않았습니다. 이는 단순한 홀딩 페이지로, 서버 접근 제어나 완전한 보안이 적용된 상태가 아닙니다.\n\n**포장 팩트 요약 (Korean):**\n- 총 파일 수: 1 개 (`index.html`)\n- 아카이브 크기: 534 바이트\n- CRC 검증: 통과됨\n- 스크립트/외부 URL 포함 여부: 없음\n- 인증 기능: 구현되지 않음",
+  "scope": "packaging only; no authentication assurance"
+}

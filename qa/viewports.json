@@ -1,0 +1,846 @@
+[
+  {
+    "date": "2027-01-31",
+    "stops": 2,
+    "overflow": false,
+    "details": [
+      {
+        "id": "fco",
+        "title": "로마 피우미치노 공항",
+        "mission": "보호자와 함께 공공 안내판의 출발·도착 그림을 찾아본다. 사진 없이도 완료할 수 있다.",
+        "photo": true
+      },
+      {
+        "id": "lexie",
+        "title": "Lexie Suites",
+        "mission": "객실 안에서 자기 짐만 정리하고 내일 쓸 물건 세 가지를 고르자. 사진에 여권·키·객실 번호를 담지 않는다.",
+        "photo": true
+      }
+    ],
+    "viewport": 390
+  },
+  {
+    "date": "2027-02-01",
+    "stops": 5,
+    "overflow": false,
+    "details": [
+      {
+        "id": "colosseum",
+        "title": "콜로세움",
+        "mission": "안전한 정지 지점에서 겹겹의 아치가 보이는 사진 한 장을 찍고 반복되는 모양을 세어 보자.",
+        "photo": true
+      },
+      {
+        "id": "forum",
+        "title": "포로 로마노",
+        "mission": "길을 막지 않고 남아 있는 기둥 한 줄을 찍은 뒤 사라진 지붕을 말로 상상해 보자.",
+        "photo": true
+      },
+      {
+        "id": "palatine",
+        "title": "팔라티노 언덕",
+        "mission": "허용된 길에서 궁전 벽과 나무를 함께 찍어 오래된 건물과 자연의 관계를 찾아보자.",
+        "photo": true
+      },
+      {
+        "id": "capitoline",
+        "title": "캄피돌리오 전망 지점",
+        "mission": "난간 안쪽에서 포로 전경 한 장을 찍고 오전에 본 장소 두 곳을 찾아보자.",
+        "photo": true
+      },
+      {
+        "id": "trevi",
+        "title": "트레비 분수",
+        "mission": "뒤로 물러날 공간을 먼저 확인하고 조각과 물길만 담아 물의 움직임을 관찰하자.",
+        "photo": true
+      }
+    ],
+    "viewport": 390
+  },
+  {
+    "date": "2027-02-02",
+    "stops": 5,
+    "overflow": false,
+    "details": [
+      {
+        "id": "vatican",
+        "title": "바티칸 박물관",
+        "mission": "가이드 설명에서 재료가 다른 작품 두 개를 기억하고 밖에서 가족에게 비교해 설명하자.",
+        "photo": true
+      },
+      {
+        "id": "sistine",
+        "title": "시스티나 예배당",
+        "mission": "촬영 금지: 카메라를 넣고 눈으로 본 색 세 가지를 기억한다. 예배당을 나온 뒤 말이나 그림으로 남긴다.",
+        "photo": false
+      },
+      {
+        "id": "stpeter-dome",
+        "title": "성 베드로 대성당·돔",
+        "mission": "멈춰도 되는 곳에서만 돔의 선을 관찰하고 바깥에 나온 뒤 둥근 지붕을 그려 보자.",
+        "photo": true
+      },
+      {
+        "id": "santangelo",
+        "title": "산탄젤로성",
+        "mission": "허용된 보행 공간에서 둥근 본체와 성벽이 함께 보이는 장면을 찍어 용도의 변화를 찾아보자.",
+        "photo": true
+      },
+      {
+        "id": "tiber",
+        "title": "테베레강 산책",
+        "mission": "위쪽 안전한 보행로에서 다리의 아치와 강물을 한 장에 담아 보자.",
+        "photo": true
+      }
+    ],
+    "viewport": 390
+  },
+  {
+    "date": "2027-02-03",
+    "stops": 4,
+    "overflow": false,
+    "details": [
+      {
+        "id": "pantheon",
+        "title": "판테온",
+        "mission": "허용되는 경우 멈춘 자리에서 빛과 천장의 둥근 무늬를 찍거나 스케치하자.",
+        "photo": true
+      },
+      {
+        "id": "navona",
+        "title": "나보나 광장",
+        "mission": "광장의 긴 방향을 안전한 가장자리에서 찍고 지도에서 모양을 비교하자.",
+        "photo": true
+      },
+      {
+        "id": "spanish",
+        "title": "스페인 계단",
+        "mission": "평평한 곳에서 계단의 좌우 곡선을 눈으로 비교하고 허용되는 위치에서 사진 한 장을 남기자.",
+        "photo": true
+      },
+      {
+        "id": "borghese",
+        "title": "빌라 보르게세 공원",
+        "mission": "길 위에서 나무 그림자나 겨울 가지 모양을 찍고 서로 다른 선 세 개를 찾아보자.",
+        "photo": true
+      }
+    ],
+    "viewport": 390
+  },
+  {
+    "date": "2027-02-04",
+    "stops": 5,
+    "overflow": false,
+    "details": [
+      {
+        "id": "termini",
+        "title": "로마 테르미니역",
+        "mission": "안전선 뒤에 서서 보호자와 출발 시각·행선지를 비교한다. 표와 승객은 촬영하지 않는다.",
+        "photo": true
+      },
+      {
+        "id": "napoli-centrale",
+        "title": "나폴리 중앙역",
+        "mission": "안전선 뒤에 서서 보호자와 출발 시각·행선지를 비교한다. 표와 승객은 촬영하지 않는다.",
+        "photo": true
+      },
+      {
+        "id": "pompeii",
+        "title": "폼페이 유적",
+        "mission": "허용된 길에서 가게나 집의 문턱을 관찰하고 사람이 없는 벽·길의 사진으로 생활 흔적을 기록하자.",
+        "photo": true
+      },
+      {
+        "id": "pompeii-lunch",
+        "title": "폼페이 점심",
+        "mission": "식탁에서 가족에게 오늘의 발견 한 가지를 이야기하고 자신의 음식만 허용 시 찍는다.",
+        "photo": true
+      },
+      {
+        "id": "grace",
+        "title": "Grace Suites",
+        "mission": "객실 안에서 자기 짐만 정리하고 내일 쓸 물건 세 가지를 고르자. 사진에 여권·키·객실 번호를 담지 않는다.",
+        "photo": true
+      }
+    ],
+    "viewport": 390
+  },
+  {
+    "date": "2027-02-05",
+    "stops": 2,
+    "overflow": false,
+    "details": [
+      {
+        "id": "positano",
+        "title": "포지타노",
+        "mission": "차에서 내린 뒤 안전한 보행 공간에서만 집의 층층 모양을 사진으로 찾아보자.",
+        "photo": true
+      },
+      {
+        "id": "amalfi",
+        "title": "아말피",
+        "mission": "안전한 광장에서 건물과 산의 높이 차이를 관찰하고 배경 위주의 사진을 남기자.",
+        "photo": true
+      }
+    ],
+    "viewport": 390
+  },
+  {
+    "date": "2027-02-06",
+    "stops": 3,
+    "overflow": false,
+    "details": [
+      {
+        "id": "plaza",
+        "title": "Naples Plaza Downtown",
+        "mission": "객실 안에서 자기 짐만 정리하고 내일 쓸 물건 세 가지를 고르자. 사진에 여권·키·객실 번호를 담지 않는다.",
+        "photo": true
+      },
+      {
+        "id": "mann",
+        "title": "나폴리 국립 고고학 박물관",
+        "mission": "개방된 전시실에서 한 작품의 재료를 읽고 메모한다. 사진 허용 여부를 확인한 작품만 플래시 없이 찍는다.",
+        "photo": true
+      },
+      {
+        "id": "ovo",
+        "title": "델로보성 해안",
+        "mission": "육지의 안전한 보행로에서 성과 수평선이 함께 보이는 사진을 찍는다.",
+        "photo": true
+      }
+    ],
+    "viewport": 390
+  },
+  {
+    "date": "2027-02-07",
+    "stops": 3,
+    "overflow": false,
+    "details": [
+      {
+        "id": "underground",
+        "title": "나폴리 지하도시",
+        "mission": "가이드가 멈추라고 한 곳에서 벽의 흔적을 눈으로 비교하고 지상에 나온 뒤 용도 세 가지를 말해 보자.",
+        "photo": true
+      },
+      {
+        "id": "spaccanapoli",
+        "title": "스파카나폴리",
+        "mission": "보행을 방해하지 않는 곳에서 골목의 긴 방향과 건물 선을 관찰해 스케치하자.",
+        "photo": true
+      },
+      {
+        "id": "pizza",
+        "title": "나폴리 피자 식사",
+        "mission": "허용 시 자기 피자의 가장자리와 가운데를 찍고 식감 차이를 말해 보자.",
+        "photo": true
+      }
+    ],
+    "viewport": 390
+  },
+  {
+    "date": "2027-02-08",
+    "stops": 6,
+    "overflow": false,
+    "details": [
+      {
+        "id": "plaza",
+        "title": "Naples Plaza Downtown",
+        "mission": "객실 안에서 자기 짐만 정리하고 내일 쓸 물건 세 가지를 고르자. 사진에 여권·키·객실 번호를 담지 않는다.",
+        "photo": true
+      },
+      {
+        "id": "nap",
+        "title": "나폴리 공항",
+        "mission": "보호자와 함께 공공 안내판의 출발·도착 그림을 찾아본다. 사진 없이도 완료할 수 있다.",
+        "photo": true
+      },
+      {
+        "id": "ory",
+        "title": "파리 오를리 공항",
+        "mission": "보호자와 함께 공공 안내판의 출발·도착 그림을 찾아본다. 사진 없이도 완료할 수 있다.",
+        "photo": true
+      },
+      {
+        "id": "adagio",
+        "title": "Adagio Paris Centre Tour Eiffel",
+        "mission": "객실 안에서 자기 짐만 정리하고 내일 쓸 물건 세 가지를 고르자. 사진에 여권·키·객실 번호를 담지 않는다.",
+        "photo": true
+      },
+      {
+        "id": "groceries",
+        "title": "파리 첫날 식료품 구매",
+        "mission": "자신이 살 물건의 식품 표시에서 단위 하나를 찾아 읽는다. 촬영은 매장 허용 시 물건만 담는다.",
+        "photo": true
+      },
+      {
+        "id": "eiffel",
+        "title": "에펠탑 야경·일몰 산책",
+        "mission": "차도와 떨어진 곳에 멈춰 철골 속 삼각형을 찾아 사진 한 장에 담는다.",
+        "photo": true
+      }
+    ],
+    "viewport": 390
+  },
+  {
+    "date": "2027-02-09",
+    "stops": 4,
+    "overflow": false,
+    "details": [
+      {
+        "id": "versailles",
+        "title": "베르사유 궁전",
+        "mission": "허용된 방에서 천장과 벽의 반복 무늬 하나를 찾아 메모하거나 허용 시 촬영한다.",
+        "photo": true
+      },
+      {
+        "id": "versailles-gardens",
+        "title": "베르사유 정원",
+        "mission": "열린 보행로에서 정원의 좌우 대칭을 찾아 사진 또는 스케치로 남기자.",
+        "photo": true
+      },
+      {
+        "id": "trianon",
+        "title": "트리아농 구역",
+        "mission": "실제로 열린 구역에서 본 색이나 규모를 궁전과 비교해 세 단어로 기록하자. 사진은 허용 구역만.",
+        "photo": true
+      },
+      {
+        "id": "adagio",
+        "title": "Adagio Paris Centre Tour Eiffel",
+        "mission": "객실 안에서 자기 짐만 정리하고 내일 쓸 물건 세 가지를 고르자. 사진에 여권·키·객실 번호를 담지 않는다.",
+        "photo": true
+      }
+    ],
+    "viewport": 390
+  },
+  {
+    "date": "2027-02-10",
+    "stops": 4,
+    "overflow": false,
+    "details": [
+      {
+        "id": "louvre",
+        "title": "루브르 박물관",
+        "mission": "그날 열린 전시실에서 마음에 든 작품 하나의 재료와 제목을 적는다. 촬영 허용 작품만 사람 없이 찍는다.",
+        "photo": true
+      },
+      {
+        "id": "tuileries",
+        "title": "튈르리 정원",
+        "mission": "사람이 비켜난 길에서 가로수 줄과 먼 풍경이 이어지는 구도를 찾아보자.",
+        "photo": true
+      },
+      {
+        "id": "champs",
+        "title": "샹젤리제 거리",
+        "mission": "인도에 멈춘 뒤 먼 개선문과 가로수의 선을 찾는다. 차도 중앙 사진은 찍지 않는다.",
+        "photo": true
+      },
+      {
+        "id": "arc",
+        "title": "개선문",
+        "mission": "안전한 보행 공간에서 큰 아치와 작은 장식의 크기 차이를 눈으로 비교한다. 촬영은 멈춰서 한다.",
+        "photo": true
+      }
+    ],
+    "viewport": 390
+  },
+  {
+    "date": "2027-02-11",
+    "stops": 6,
+    "overflow": false,
+    "details": [
+      {
+        "id": "notredame",
+        "title": "노트르담 대성당",
+        "mission": "밖의 안전한 지점에서 뾰족한 아치나 창 모양 하나를 기록한다. 내부 촬영은 현장 허용 범위를 따른다.",
+        "photo": true
+      },
+      {
+        "id": "saintechapelle",
+        "title": "생트샤펠",
+        "mission": "앉거나 멈춰도 되는 곳에서 파랑과 빨강의 차이를 관찰한다. 촬영 허용 시 플래시 없이 창만 찍는다.",
+        "photo": true
+      },
+      {
+        "id": "latin",
+        "title": "라탱 지구",
+        "mission": "공공 보행 공간에서 책·학교와 관련된 간판을 눈으로 찾고 글자 모양을 메모한다.",
+        "photo": true
+      },
+      {
+        "id": "luxembourg",
+        "title": "뤽상부르 정원",
+        "mission": "길 위에서 겨울 나무와 조각의 실루엣을 비교하고 그림이나 허용 사진으로 남긴다.",
+        "photo": true
+      },
+      {
+        "id": "eiffel",
+        "title": "에펠탑 야경·일몰 산책",
+        "mission": "차도와 떨어진 곳에 멈춰 철골 속 삼각형을 찾아 사진 한 장에 담는다.",
+        "photo": true
+      },
+      {
+        "id": "seine",
+        "title": "센강 크루즈",
+        "mission": "실제 승선이 확인되면 지정 좌석에서만 기억나는 다리 모양을 관찰한다. 사진은 승무원 지침을 따른다.",
+        "photo": true
+      }
+    ],
+    "viewport": 390
+  },
+  {
+    "date": "2027-02-12",
+    "stops": 4,
+    "overflow": false,
+    "details": [
+      {
+        "id": "beaugrenelle",
+        "title": "보그르넬 쇼핑센터",
+        "mission": "보호자와 정한 집합점을 확인하고 안내도에서 출구 표시를 찾아보자. 사진은 허용된 건물 부분만.",
+        "photo": true
+      },
+      {
+        "id": "korean-groceries",
+        "title": "한인 식료품 구매",
+        "mission": "살 물건에서 원산지나 보관 방법을 읽고 가족에게 설명한다. 사진은 허용 시 제품만 담는다.",
+        "photo": true
+      },
+      {
+        "id": "adagio",
+        "title": "Adagio Paris Centre Tour Eiffel",
+        "mission": "객실 안에서 자기 짐만 정리하고 내일 쓸 물건 세 가지를 고르자. 사진에 여권·키·객실 번호를 담지 않는다.",
+        "photo": true
+      },
+      {
+        "id": "cdg",
+        "title": "파리 샤를드골 공항",
+        "mission": "보호자와 함께 공공 안내판의 출발·도착 그림을 찾아본다. 사진 없이도 완료할 수 있다.",
+        "photo": true
+      }
+    ],
+    "viewport": 390
+  },
+  {
+    "date": "2027-01-31",
+    "stops": 2,
+    "overflow": false,
+    "details": [
+      {
+        "id": "fco",
+        "title": "로마 피우미치노 공항",
+        "mission": "보호자와 함께 공공 안내판의 출발·도착 그림을 찾아본다. 사진 없이도 완료할 수 있다.",
+        "photo": true
+      },
+      {
+        "id": "lexie",
+        "title": "Lexie Suites",
+        "mission": "객실 안에서 자기 짐만 정리하고 내일 쓸 물건 세 가지를 고르자. 사진에 여권·키·객실 번호를 담지 않는다.",
+        "photo": true
+      }
+    ],
+    "viewport": 1280
+  },
+  {
+    "date": "2027-02-01",
+    "stops": 5,
+    "overflow": false,
+    "details": [
+      {
+        "id": "colosseum",
+        "title": "콜로세움",
+        "mission": "안전한 정지 지점에서 겹겹의 아치가 보이는 사진 한 장을 찍고 반복되는 모양을 세어 보자.",
+        "photo": true
+      },
+      {
+        "id": "forum",
+        "title": "포로 로마노",
+        "mission": "길을 막지 않고 남아 있는 기둥 한 줄을 찍은 뒤 사라진 지붕을 말로 상상해 보자.",
+        "photo": true
+      },
+      {
+        "id": "palatine",
+        "title": "팔라티노 언덕",
+        "mission": "허용된 길에서 궁전 벽과 나무를 함께 찍어 오래된 건물과 자연의 관계를 찾아보자.",
+        "photo": true
+      },
+      {
+        "id": "capitoline",
+        "title": "캄피돌리오 전망 지점",
+        "mission": "난간 안쪽에서 포로 전경 한 장을 찍고 오전에 본 장소 두 곳을 찾아보자.",
+        "photo": true
+      },
+      {
+        "id": "trevi",
+        "title": "트레비 분수",
+        "mission": "뒤로 물러날 공간을 먼저 확인하고 조각과 물길만 담아 물의 움직임을 관찰하자.",
+        "photo": true
+      }
+    ],
+    "viewport": 1280
+  },
+  {
+    "date": "2027-02-02",
+    "stops": 5,
+    "overflow": false,
+    "details": [
+      {
+        "id": "vatican",
+        "title": "바티칸 박물관",
+        "mission": "가이드 설명에서 재료가 다른 작품 두 개를 기억하고 밖에서 가족에게 비교해 설명하자.",
+        "photo": true
+      },
+      {
+        "id": "sistine",
+        "title": "시스티나 예배당",
+        "mission": "촬영 금지: 카메라를 넣고 눈으로 본 색 세 가지를 기억한다. 예배당을 나온 뒤 말이나 그림으로 남긴다.",
+        "photo": false
+      },
+      {
+        "id": "stpeter-dome",
+        "title": "성 베드로 대성당·돔",
+        "mission": "멈춰도 되는 곳에서만 돔의 선을 관찰하고 바깥에 나온 뒤 둥근 지붕을 그려 보자.",
+        "photo": true
+      },
+      {
+        "id": "santangelo",
+        "title": "산탄젤로성",
+        "mission": "허용된 보행 공간에서 둥근 본체와 성벽이 함께 보이는 장면을 찍어 용도의 변화를 찾아보자.",
+        "photo": true
+      },
+      {
+        "id": "tiber",
+        "title": "테베레강 산책",
+        "mission": "위쪽 안전한 보행로에서 다리의 아치와 강물을 한 장에 담아 보자.",
+        "photo": true
+      }
+    ],
+    "viewport": 1280
+  },
+  {
+    "date": "2027-02-03",
+    "stops": 4,
+    "overflow": false,
+    "details": [
+      {
+        "id": "pantheon",
+        "title": "판테온",
+        "mission": "허용되는 경우 멈춘 자리에서 빛과 천장의 둥근 무늬를 찍거나 스케치하자.",
+        "photo": true
+      },
+      {
+        "id": "navona",
+        "title": "나보나 광장",
+        "mission": "광장의 긴 방향을 안전한 가장자리에서 찍고 지도에서 모양을 비교하자.",
+        "photo": true
+      },
+      {
+        "id": "spanish",
+        "title": "스페인 계단",
+        "mission": "평평한 곳에서 계단의 좌우 곡선을 눈으로 비교하고 허용되는 위치에서 사진 한 장을 남기자.",
+        "photo": true
+      },
+      {
+        "id": "borghese",
+        "title": "빌라 보르게세 공원",
+        "mission": "길 위에서 나무 그림자나 겨울 가지 모양을 찍고 서로 다른 선 세 개를 찾아보자.",
+        "photo": true
+      }
+    ],
+    "viewport": 1280
+  },
+  {
+    "date": "2027-02-04",
+    "stops": 5,
+    "overflow": false,
+    "details": [
+      {
+        "id": "termini",
+        "title": "로마 테르미니역",
+        "mission": "안전선 뒤에 서서 보호자와 출발 시각·행선지를 비교한다. 표와 승객은 촬영하지 않는다.",
+        "photo": true
+      },
+      {
+        "id": "napoli-centrale",
+        "title": "나폴리 중앙역",
+        "mission": "안전선 뒤에 서서 보호자와 출발 시각·행선지를 비교한다. 표와 승객은 촬영하지 않는다.",
+        "photo": true
+      },
+      {
+        "id": "pompeii",
+        "title": "폼페이 유적",
+        "mission": "허용된 길에서 가게나 집의 문턱을 관찰하고 사람이 없는 벽·길의 사진으로 생활 흔적을 기록하자.",
+        "photo": true
+      },
+      {
+        "id": "pompeii-lunch",
+        "title": "폼페이 점심",
+        "mission": "식탁에서 가족에게 오늘의 발견 한 가지를 이야기하고 자신의 음식만 허용 시 찍는다.",
+        "photo": true
+      },
+      {
+        "id": "grace",
+        "title": "Grace Suites",
+        "mission": "객실 안에서 자기 짐만 정리하고 내일 쓸 물건 세 가지를 고르자. 사진에 여권·키·객실 번호를 담지 않는다.",
+        "photo": true
+      }
+    ],
+    "viewport": 1280
+  },
+  {
+    "date": "2027-02-05",
+    "stops": 2,
+    "overflow": false,
+    "details": [
+      {
+        "id": "positano",
+        "title": "포지타노",
+        "mission": "차에서 내린 뒤 안전한 보행 공간에서만 집의 층층 모양을 사진으로 찾아보자.",
+        "photo": true
+      },
+      {
+        "id": "amalfi",
+        "title": "아말피",
+        "mission": "안전한 광장에서 건물과 산의 높이 차이를 관찰하고 배경 위주의 사진을 남기자.",
+        "photo": true
+      }
+    ],
+    "viewport": 1280
+  },
+  {
+    "date": "2027-02-06",
+    "stops": 3,
+    "overflow": false,
+    "details": [
+      {
+        "id": "plaza",
+        "title": "Naples Plaza Downtown",
+        "mission": "객실 안에서 자기 짐만 정리하고 내일 쓸 물건 세 가지를 고르자. 사진에 여권·키·객실 번호를 담지 않는다.",
+        "photo": true
+      },
+      {
+        "id": "mann",
+        "title": "나폴리 국립 고고학 박물관",
+        "mission": "개방된 전시실에서 한 작품의 재료를 읽고 메모한다. 사진 허용 여부를 확인한 작품만 플래시 없이 찍는다.",
+        "photo": true
+      },
+      {
+        "id": "ovo",
+        "title": "델로보성 해안",
+        "mission": "육지의 안전한 보행로에서 성과 수평선이 함께 보이는 사진을 찍는다.",
+        "photo": true
+      }
+    ],
+    "viewport": 1280
+  },
+  {
+    "date": "2027-02-07",
+    "stops": 3,
+    "overflow": false,
+    "details": [
+      {
+        "id": "underground",
+        "title": "나폴리 지하도시",
+        "mission": "가이드가 멈추라고 한 곳에서 벽의 흔적을 눈으로 비교하고 지상에 나온 뒤 용도 세 가지를 말해 보자.",
+        "photo": true
+      },
+      {
+        "id": "spaccanapoli",
+        "title": "스파카나폴리",
+        "mission": "보행을 방해하지 않는 곳에서 골목의 긴 방향과 건물 선을 관찰해 스케치하자.",
+        "photo": true
+      },
+      {
+        "id": "pizza",
+        "title": "나폴리 피자 식사",
+        "mission": "허용 시 자기 피자의 가장자리와 가운데를 찍고 식감 차이를 말해 보자.",
+        "photo": true
+      }
+    ],
+    "viewport": 1280
+  },
+  {
+    "date": "2027-02-08",
+    "stops": 6,
+    "overflow": false,
+    "details": [
+      {
+        "id": "plaza",
+        "title": "Naples Plaza Downtown",
+        "mission": "객실 안에서 자기 짐만 정리하고 내일 쓸 물건 세 가지를 고르자. 사진에 여권·키·객실 번호를 담지 않는다.",
+        "photo": true
+      },
+      {
+        "id": "nap",
+        "title": "나폴리 공항",
+        "mission": "보호자와 함께 공공 안내판의 출발·도착 그림을 찾아본다. 사진 없이도 완료할 수 있다.",
+        "photo": true
+      },
+      {
+        "id": "ory",
+        "title": "파리 오를리 공항",
+        "mission": "보호자와 함께 공공 안내판의 출발·도착 그림을 찾아본다. 사진 없이도 완료할 수 있다.",
+        "photo": true
+      },
+      {
+        "id": "adagio",
+        "title": "Adagio Paris Centre Tour Eiffel",
+        "mission": "객실 안에서 자기 짐만 정리하고 내일 쓸 물건 세 가지를 고르자. 사진에 여권·키·객실 번호를 담지 않는다.",
+        "photo": true
+      },
+      {
+        "id": "groceries",
+        "title": "파리 첫날 식료품 구매",
+        "mission": "자신이 살 물건의 식품 표시에서 단위 하나를 찾아 읽는다. 촬영은 매장 허용 시 물건만 담는다.",
+        "photo": true
+      },
+      {
+        "id": "eiffel",
+        "title": "에펠탑 야경·일몰 산책",
+        "mission": "차도와 떨어진 곳에 멈춰 철골 속 삼각형을 찾아 사진 한 장에 담는다.",
+        "photo": true
+      }
+    ],
+    "viewport": 1280
+  },
+  {
+    "date": "2027-02-09",
+    "stops": 4,
+    "overflow": false,
+    "details": [
+      {
+        "id": "versailles",
+        "title": "베르사유 궁전",
+        "mission": "허용된 방에서 천장과 벽의 반복 무늬 하나를 찾아 메모하거나 허용 시 촬영한다.",
+        "photo": true
+      },
+      {
+        "id": "versailles-gardens",
+        "title": "베르사유 정원",
+        "mission": "열린 보행로에서 정원의 좌우 대칭을 찾아 사진 또는 스케치로 남기자.",
+        "photo": true
+      },
+      {
+        "id": "trianon",
+        "title": "트리아농 구역",
+        "mission": "실제로 열린 구역에서 본 색이나 규모를 궁전과 비교해 세 단어로 기록하자. 사진은 허용 구역만.",
+        "photo": true
+      },
+      {
+        "id": "adagio",
+        "title": "Adagio Paris Centre Tour Eiffel",
+        "mission": "객실 안에서 자기 짐만 정리하고 내일 쓸 물건 세 가지를 고르자. 사진에 여권·키·객실 번호를 담지 않는다.",
+        "photo": true
+      }
+    ],
+    "viewport": 1280
+  },
+  {
+    "date": "2027-02-10",
+    "stops": 4,
+    "overflow": false,
+    "details": [
+      {
+        "id": "louvre",
+        "title": "루브르 박물관",
+        "mission": "그날 열린 전시실에서 마음에 든 작품 하나의 재료와 제목을 적는다. 촬영 허용 작품만 사람 없이 찍는다.",
+        "photo": true
+      },
+      {
+        "id": "tuileries",
+        "title": "튈르리 정원",
+        "mission": "사람이 비켜난 길에서 가로수 줄과 먼 풍경이 이어지는 구도를 찾아보자.",
+        "photo": true
+      },
+      {
+        "id": "champs",
+        "title": "샹젤리제 거리",
+        "mission": "인도에 멈춘 뒤 먼 개선문과 가로수의 선을 찾는다. 차도 중앙 사진은 찍지 않는다.",
+        "photo": true
+      },
+      {
+        "id": "arc",
+        "title": "개선문",
+        "mission": "안전한 보행 공간에서 큰 아치와 작은 장식의 크기 차이를 눈으로 비교한다. 촬영은 멈춰서 한다.",
+        "photo": true
+      }
+    ],
+    "viewport": 1280
+  },
+  {
+    "date": "2027-02-11",
+    "stops": 6,
+    "overflow": false,
+    "details": [
+      {
+        "id": "notredame",
+        "title": "노트르담 대성당",
+        "mission": "밖의 안전한 지점에서 뾰족한 아치나 창 모양 하나를 기록한다. 내부 촬영은 현장 허용 범위를 따른다.",
+        "photo": true
+      },
+      {
+        "id": "saintechapelle",
+        "title": "생트샤펠",
+        "mission": "앉거나 멈춰도 되는 곳에서 파랑과 빨강의 차이를 관찰한다. 촬영 허용 시 플래시 없이 창만 찍는다.",
+        "photo": true
+      },
+      {
+        "id": "latin",
+        "title": "라탱 지구",
+        "mission": "공공 보행 공간에서 책·학교와 관련된 간판을 눈으로 찾고 글자 모양을 메모한다.",
+        "photo": true
+      },
+      {
+        "id": "luxembourg",
+        "title": "뤽상부르 정원",
+        "mission": "길 위에서 겨울 나무와 조각의 실루엣을 비교하고 그림이나 허용 사진으로 남긴다.",
+        "photo": true
+      },
+      {
+        "id": "eiffel",
+        "title": "에펠탑 야경·일몰 산책",
+        "mission": "차도와 떨어진 곳에 멈춰 철골 속 삼각형을 찾아 사진 한 장에 담는다.",
+        "photo": true
+      },
+      {
+        "id": "seine",
+        "title": "센강 크루즈",
+        "mission": "실제 승선이 확인되면 지정 좌석에서만 기억나는 다리 모양을 관찰한다. 사진은 승무원 지침을 따른다.",
+        "photo": true
+      }
+    ],
+    "viewport": 1280
+  },
+  {
+    "date": "2027-02-12",
+    "stops": 4,
+    "overflow": false,
+    "details": [
+      {
+        "id": "beaugrenelle",
+        "title": "보그르넬 쇼핑센터",
+        "mission": "보호자와 정한 집합점을 확인하고 안내도에서 출구 표시를 찾아보자. 사진은 허용된 건물 부분만.",
+        "photo": true
+      },
+      {
+        "id": "korean-groceries",
+        "title": "한인 식료품 구매",
+        "mission": "살 물건에서 원산지나 보관 방법을 읽고 가족에게 설명한다. 사진은 허용 시 제품만 담는다.",
+        "photo": true
+      },
+      {
+        "id": "adagio",
+        "title": "Adagio Paris Centre Tour Eiffel",
+        "mission": "객실 안에서 자기 짐만 정리하고 내일 쓸 물건 세 가지를 고르자. 사진에 여권·키·객실 번호를 담지 않는다.",
+        "photo": true
+      },
+      {
+        "id": "cdg",
+        "title": "파리 샤를드골 공항",
+        "mission": "보호자와 함께 공공 안내판의 출발·도착 그림을 찾아본다. 사진 없이도 완료할 수 있다.",
+        "photo": true
+      }
+    ],
+    "viewport": 1280
+  }
+]
