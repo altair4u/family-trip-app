@@ -1,4 +1,4 @@
-// GATED PREVIEW & ROBUST API KEY VALIDATION
+// GATED PREVIEW & RACE-CONDITION FREE REDIRECT
 import {mountPrivateApp} from './app.js';
 
 async function boot() {
@@ -16,7 +16,11 @@ async function boot() {
 
   if (!savedApiKey || !savedApiKey.startsWith('AIza')) {
     if (apiKeyGroup) apiKeyGroup.style.display = 'block';
+    return; // Stop boot until API key is provided
   }
+
+  if (gate) gate.style.display = 'grid';
+  if (statusEl) statusEl.textContent = '인증 상태 확인 중…';
 
   loginBtn.onclick = async () => {
     let apiKey = apiKeyInput ? apiKeyInput.value.trim() : '';
@@ -65,68 +69,68 @@ async function boot() {
     }
   };
 
-  // If saved key is valid, boot auth listener
-  if (savedApiKey && savedApiKey.startsWith('AIza')) {
+  try {
+    const [appSdk, authSdk, data, core] = await Promise.all([
+      import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'),
+      import('./data.mjs'),
+      import('./core.mjs')
+    ]);
+
+    const app = appSdk.initializeApp({
+      apiKey: savedApiKey,
+      authDomain: 'family-trip-ff1e3.firebaseapp.com',
+      projectId: 'family-trip-ff1e3',
+      appId: '1:843764917591:web:20191180c15769d8d54a12'
+    }, 'mainAppInit' + Date.now());
+    
+    const auth = authSdk.initializeAuth(app, {
+      persistence: authSdk.browserLocalPersistence,
+      popupRedirectResolver: authSdk.browserPopupRedirectResolver
+    });
+
+    await auth.authStateReady();
+
     try {
-      const [appSdk, authSdk, data, core] = await Promise.all([
-        import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
-        import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'),
-        import('./data.mjs'),
-        import('./core.mjs')
-      ]);
-
-      const app = appSdk.initializeApp({
-        apiKey: savedApiKey,
-        authDomain: 'family-trip-ff1e3.firebaseapp.com',
-        projectId: 'family-trip-ff1e3',
-        appId: '1:843764917591:web:20191180c15769d8d54a12'
-      }, 'mainAppInit' + Date.now());
-      
-      const auth = authSdk.initializeAuth(app, {
-        persistence: authSdk.browserLocalPersistence,
-        popupRedirectResolver: authSdk.browserPopupRedirectResolver
-      });
-
-      await auth.authStateReady();
-
-      try {
-        const result = await authSdk.getRedirectResult(auth);
-        if (result?.user) {
-          console.log('Redirect sign-in success:', result.user.email);
-        }
-      } catch (redirectErr) {
-        console.warn('Redirect result error:', redirectErr);
+      const result = await authSdk.getRedirectResult(auth);
+      if (result?.user) {
+        console.log('Redirect sign-in success:', result.user.email);
       }
-
-      let mountedController = null;
-      authSdk.onAuthStateChanged(auth, (user) => {
-        if (user) {
-          if (gate) gate.style.display = 'none';
-          if (!mountedController) {
-            const controller = new AbortController();
-            mountedController = controller;
-            mountPrivateApp(data, core, {signal: controller.signal});
-          }
-        } else {
-          if (gate) gate.style.display = 'grid';
-          if (apiKeyGroup && !localStorage.getItem('family_trip_firebase_api_key')) {
-            apiKeyGroup.style.display = 'block';
-          }
-          if (mountedController) {
-            mountedController.abort();
-            mountedController = null;
-          }
-        }
-      });
-    } catch (e) {
-      console.error('Auth boot error:', e);
-      localStorage.removeItem('family_trip_firebase_api_key');
-      if (apiKeyGroup) apiKeyGroup.style.display = 'block';
+    } catch (redirectErr) {
+      console.warn('Redirect result error:', redirectErr);
+      if (statusEl) statusEl.textContent = '로그인 오류: ' + redirectErr.message;
     }
+
+    let mountedController = null;
+    authSdk.onAuthStateChanged(auth, (user) => {
+      if (user) {
+        if (gate) gate.style.display = 'none';
+        if (!mountedController) {
+          const controller = new AbortController();
+          mountedController = controller;
+          mountPrivateApp(data, core, {signal: controller.signal});
+        }
+      } else {
+        if (gate) {
+          gate.style.display = 'grid';
+          if (statusEl) statusEl.textContent = '';
+        }
+        if (mountedController) {
+          mountedController.abort();
+          mountedController = null;
+        }
+      }
+    });
+  } catch (e) {
+    console.error('Auth boot error:', e);
+    if (gate) gate.style.display = 'grid';
+    if (statusEl) statusEl.textContent = '초기화 오류: ' + e.message;
+    localStorage.removeItem('family_trip_firebase_api_key');
+    if (apiKeyGroup) apiKeyGroup.style.display = 'block';
   }
 }
 
 boot().catch(err => {
   console.error(err);
-  document.getElementById('notice').textContent = '초기화 실패: ' + err.message;
+  document.getElementById('notice').textContent = '초기화실패: ' + err.message;
 });
