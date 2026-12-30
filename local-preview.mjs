@@ -1,4 +1,4 @@
-// GATED PREVIEW & DYNAMIC API KEY + REDIRECT
+// GATED PREVIEW & ROBUST API KEY VALIDATION
 import {mountPrivateApp} from './app.js';
 
 async function boot() {
@@ -10,22 +10,28 @@ async function boot() {
 
   let savedApiKey = localStorage.getItem('family_trip_firebase_api_key') || '';
 
-  if (!savedApiKey || savedApiKey === 'AIzaSyA_placeholder') {
+  if (apiKeyInput && savedApiKey) {
+    apiKeyInput.value = savedApiKey;
+  }
+
+  if (!savedApiKey || !savedApiKey.startsWith('AIza')) {
     if (apiKeyGroup) apiKeyGroup.style.display = 'block';
   }
 
   loginBtn.onclick = async () => {
-    let apiKey = savedApiKey;
-    if (apiKeyInput && apiKeyInput.value.trim()) {
-      apiKey = apiKeyInput.value.trim();
-      localStorage.setItem('family_trip_firebase_api_key', apiKey);
+    let apiKey = apiKeyInput ? apiKeyInput.value.trim() : '';
+    if (!apiKey) {
+      apiKey = localStorage.getItem('family_trip_firebase_api_key') || '';
     }
 
-    if (!apiKey || apiKey === 'AIzaSyA_placeholder') {
-      statusEl.textContent = '올바른 Firebase Web API Key를 입력해 주세요.';
+    if (!apiKey || !apiKey.startsWith('AIza')) {
+      statusEl.textContent = '유효한 Firebase Web API Key를 입력해 주세요 (AIza로 시작).';
       if (apiKeyGroup) apiKeyGroup.style.display = 'block';
+      loginBtn.disabled = false;
       return;
     }
+
+    localStorage.setItem('family_trip_firebase_api_key', apiKey);
 
     loginBtn.disabled = true;
     statusEl.textContent = 'Google 로그인 페이지로 이동 중…';
@@ -41,7 +47,7 @@ async function boot() {
         authDomain: 'family-trip-ff1e3.firebaseapp.com',
         projectId: 'family-trip-ff1e3',
         appId: '1:843764917591:web:20191180c15769d8d54a12'
-      }, 'mainApp');
+      }, 'mainApp' + Date.now());
       
       const auth = authSdk.initializeAuth(app, {
         persistence: authSdk.browserLocalPersistence,
@@ -52,11 +58,15 @@ async function boot() {
     } catch (err) {
       statusEl.textContent = '로그인 오류: ' + (err?.message || '알 수 없는 오류');
       loginBtn.disabled = false;
+      if (err?.message && err.message.includes('api-key')) {
+        localStorage.removeItem('family_trip_firebase_api_key');
+        if (apiKeyGroup) apiKeyGroup.style.display = 'block';
+      }
     }
   };
 
-  // If we have a saved API key, check auth state / redirect result
-  if (savedApiKey && savedApiKey !== 'AIzaSyA_placeholder') {
+  // If saved key is valid, boot auth listener
+  if (savedApiKey && savedApiKey.startsWith('AIza')) {
     try {
       const [appSdk, authSdk, data, core] = await Promise.all([
         import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
@@ -70,7 +80,7 @@ async function boot() {
         authDomain: 'family-trip-ff1e3.firebaseapp.com',
         projectId: 'family-trip-ff1e3',
         appId: '1:843764917591:web:20191180c15769d8d54a12'
-      }, 'mainAppInit');
+      }, 'mainAppInit' + Date.now());
       
       const auth = authSdk.initializeAuth(app, {
         persistence: authSdk.browserLocalPersistence,
@@ -99,6 +109,9 @@ async function boot() {
           }
         } else {
           if (gate) gate.style.display = 'grid';
+          if (apiKeyGroup && !localStorage.getItem('family_trip_firebase_api_key')) {
+            apiKeyGroup.style.display = 'block';
+          }
           if (mountedController) {
             mountedController.abort();
             mountedController = null;
@@ -107,6 +120,7 @@ async function boot() {
       });
     } catch (e) {
       console.error('Auth boot error:', e);
+      localStorage.removeItem('family_trip_firebase_api_key');
       if (apiKeyGroup) apiKeyGroup.style.display = 'block';
     }
   }
