@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>가족여행 앱 · 로그인 테스트</title></head>
-<body><main><h1>Google 로그인 테스트</h1><p>로그인 상태와 테스트 문서 접근 권한을 확인합니다. 실제 여행 데이터는 읽지 않습니다.</p><p id="status" role="status">로그인 준비 중…</p><button id="login" disabled>Google로 로그인</button> <button id="logout" disabled>로그아웃</button> <button id="read-test" disabled>테스트 문서 읽기</button><p id="read-result" role="status"></p><button id="read-trip" disabled>가짜 일정 읽기</button><p id="trip-result" role="status"></p></main>
+<body><main><h1>Google 로그인 테스트</h1><p>Google 로그인 후 테스트 일정 제목만 표시합니다. 실제 여행 데이터는 읽지 않습니다.</p><p id="status" role="status">로그인 준비 중…</p><button id="login" disabled>Google로 로그인</button> <button id="logout" disabled>로그아웃</button></main>
 <script type="module">
 const status=document.getElementById('status'), login=document.getElementById('login'), logout=document.getElementById('logout');
 try {
@@ -15,25 +15,40 @@ try {
   const run=async action=>{login.disabled=logout.disabled=true;try{await action();render();}catch(error){render();status.textContent='인증 실패: '+(error?.code||'알 수 없는 오류');}};
   login.onclick=()=>run(()=>sdk.signInWithPopup(auth,new sdk.GoogleAuthProvider()));
   logout.onclick=()=>run(()=>sdk.signOut(auth));
-  function bindRead(buttonId,resultId,collection,id) {
-  const read=document.getElementById(buttonId), result=document.getElementById(resultId);
-  let generation=0;
-  sdk.onAuthStateChanged(auth,()=>{generation++;result.textContent='';read.disabled=false;});
-  read.onclick=async()=>{
-    const ticket=++generation, user=auth.currentUser;
-    const show=text=>{if(ticket===generation&&auth.currentUser===user)result.textContent=text;};
-    read.disabled=true;show('서버 확인 중…');
-    try {
-      const f=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js');
-      if(ticket!==generation||auth.currentUser!==user)return;
-      const snap=await f.getDocFromServer(f.doc(f.getFirestore(app),collection,id));
-      show(snap.exists()?'읽기 성공':'테스트 문서 없음');
-    } catch(error) {show(error?.code==='permission-denied'?'권한 거부 (permission-denied)':'읽기 실패: '+(error?.code||'알 수 없는 오류'));}
-    finally {if(ticket===generation)read.disabled=false;}
-  };
-  }
-  bindRead('read-test','read-result','accessTests','familyRead');
-  bindRead('read-trip','trip-result','trips','qa-sample');
   render();
+  const result = document.createElement('p');
+  result.id = 'qa-trip-title';
+  result.setAttribute('role', 'status');
+  logout.after(result);
+function renderQaTrip({observe, currentUser, result, read}) {
+  let generation = 0;
+  return observe(async user => {
+    const ticket = ++generation;
+    const show = text => {
+      if (ticket === generation && currentUser() === user) result.textContent = text;
+    };
+    if (!user) return show('로그인하면 테스트 일정 제목을 표시합니다.');
+    show('테스트 일정을 불러오는 중…');
+    try {
+      const snap = await read('trips', 'qa-sample');
+      if (!snap.exists()) return show('테스트 일정 문서가 없습니다.');
+      const title = snap.data()?.title;
+      show(typeof title === 'string' && title.trim() ? title : '테스트 일정 제목이 없습니다.');
+    } catch (error) {
+      show(error?.code === 'permission-denied' ? '테스트 일정 읽기 권한이 없습니다.' : '테스트 일정을 불러오지 못했습니다.');
+    }
+  });
+}
+
+  renderQaTrip({
+    observe: listener => sdk.onAuthStateChanged(auth, listener),
+    currentUser: () => auth.currentUser,
+    result,
+    read: async (collection, id) => {
+      const f = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js');
+      if (!auth.currentUser) throw new Error('Signed out');
+      return f.getDocFromServer(f.doc(f.getFirestore(app), collection, id));
+    }
+  });
 } catch(error) { status.textContent='로그인 준비 실패: '+(error?.code||'SDK 로드 오류'); }
 </script></body></html>
