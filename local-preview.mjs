@@ -61,6 +61,11 @@ async function boot() {
 
       await authSdk.signInWithPopup(auth, new authSdk.GoogleAuthProvider());
       statusEl.textContent = '로그인 성공!';
+      if (gate) gate.style.display = 'none';
+      if (!window.__mountedApp) {
+        window.__mountedApp = true;
+        mountPrivateApp(data, core);
+      }
     } catch (err) {
       statusEl.textContent = '로그인 오류: ' + (err?.message || '알 수 없는 오류');
       loginBtn.disabled = false;
