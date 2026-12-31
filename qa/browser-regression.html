@@ -1,58 +1,18 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>여행 앱 회귀 검사</title><style>body{font:16px system-ui;margin:24px;color:#214e40}button{min-height:44px;padding:10px 18px}iframe{width:46%;height:320px;border:1px solid #aaa;margin:12px 1%}pre{white-space:pre-wrap;background:#f3f5f0;padding:18px}small{display:block;margin:12px 0}</style><h1>기록·백업·앨범 브라우저 회귀 검사</h1><small>개발 전용 127.0.0.1:8766에서만 실행. 이 출처에 기존 여행 기록이 있으면 중단합니다. 실제 휴대폰·네이티브 BFCache 검증을 대체하지 않습니다.</small><button id="run">회귀 검사 실행</button><pre id="result">검사 대기</pre><iframe id="a" title="검사 앱 A" src="../index.html?qa=A"></iframe><iframe id="b" title="검사 앱 B" src="../index.html?qa=B"></iframe><script type="module">
-const out=document.querySelector('#result'),results=[];
-const pause=ms=>new Promise(r=>setTimeout(r,ms));
-async function until(fn){const end=Date.now()+10000;while(Date.now()<end){if(fn())return;await pause(40);}throw Error('검사 준비 시간 초과');}
-function assert(ok,msg){if(!ok)throw Error(msg);}
-function record(name,details){results.push({name,passed:true,...details});out.textContent=JSON.stringify(results,null,2);}
-function choose(w,date){const s=w.document.querySelector('#day-selector');s.value=date;s.dispatchEvent(new w.Event('change'));}
-function upload(w,input,text){const dt=new w.DataTransfer();dt.items.add(new w.File([text],'qa-backup.json',{type:'application/json'}));input.files=dt.files;return input.onchange({target:input});}
-document.querySelector('#run').onclick=async()=>{
- document.querySelector('#run').disabled=true;results.length=0;out.textContent='검사 중…';
- try{
-  assert(location.origin==='http://127.0.0.1:8766','격리된 검사 출처가 아닙니다.');
-  await until(()=>['a','b'].every(id=>document.getElementById(id).contentWindow.document.querySelector('#day-selector')?.options.length===13));
-  const A=document.querySelector('#a').contentWindow,B=document.querySelector('#b').contentWindow;
-  assert(A.localStorage.getItem('family-trip-v1')===null,'이 검사 출처에 기존 기록이 있습니다. 덮어쓰지 않고 중단합니다.');
-  await pause(600);
-  const ad=A.document,bd=B.document;
-  bd.querySelector('#day-note').value='B의 아직 저장하지 않은 메모';
-  ad.querySelector('#day-note').value='A에서 저장한 메모';ad.querySelector('#save-day-note').click();
-  await until(()=>bd.querySelector('#notice').textContent.includes('충돌'));
-  const saved=A.localStorage.getItem('family-trip-v1');
-  bd.querySelector('#save-day-note').click();
-  assert(A.localStorage.getItem('family-trip-v1')===saved,'오래된 탭이 최신 기록을 덮어썼습니다.');
-  assert(bd.querySelector('#day-note').value==='B의 아직 저장하지 않은 메모','저장 전 입력이 사라졌습니다.');
-  const oldConfirm=B.confirm;B.confirm=()=>true;
-  try{await upload(B,bd.querySelector('#import-backup'),JSON.stringify({version:1,missions:{},notes:{stale:'덮어쓰기 시도'}}));}finally{B.confirm=oldConfirm;}
-  assert(A.localStorage.getItem('family-trip-v1')===saved,'오래된 탭의 가져오기가 최신 기록을 덮어썼습니다.');
-  record('두 실제 프레임의 storage 이벤트·오래된 저장/가져오기 거절',{unsavedTextPreserved:true});
-  const payload={version:1,missions:{},notes:Object.fromEntries(Array.from({length:50},(_,i)=>['qa'+i,'한'.repeat(8000)]))};
-  const text=JSON.stringify(payload),bytes=new TextEncoder().encode(text).length;
-  assert(bytes>1048576&&bytes<=2000000,'큰 백업 검사 자료 크기가 잘못되었습니다.');
-  const originalConfirm=A.confirm;A.confirm=()=>true;
-  try{await upload(A,ad.querySelector('#import-backup'),text);}finally{A.confirm=originalConfirm;}
-  assert(JSON.parse(A.localStorage.getItem('family-trip-v1')).notes.qa49===payload.notes.qa49,'1MB 이상 한글 백업 가져오기 실패');
-  let exported;const create=A.URL.createObjectURL.bind(A.URL),click=A.HTMLAnchorElement.prototype.click;
-  A.URL.createObjectURL=blob=>{if(blob.type==='application/json')exported=blob;return create(blob);};
-  A.HTMLAnchorElement.prototype.click=function(){if(!this.download)return click.call(this);};
-  try{ad.querySelector('#export-backup').click();}finally{A.URL.createObjectURL=create;A.HTMLAnchorElement.prototype.click=click;}
-  assert(exported,'실제 내보내기 핸들러가 백업 파일을 만들지 못했습니다.');
-  const exportedText=await exported.text();A.confirm=()=>true;
-  try{await upload(A,ad.querySelector('#import-backup'),exportedText);}finally{A.confirm=originalConfirm;}
-  assert(JSON.stringify(JSON.parse(A.localStorage.getItem('family-trip-v1')))===JSON.stringify(payload),'내보내기→가져오기 자료가 달라졌습니다.');
-  record('실제 1MB 이상 UTF-8 파일 가져오기→내보내기→다시 가져오기',{bytes:exported.size});
-  choose(A,'2027-02-01');ad.querySelector('[data-place="colosseum"]').click();
-  const canvas=ad.createElement('canvas');canvas.width=32;canvas.height=32;canvas.getContext('2d').fillRect(0,0,32,32);
-  const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
-  const dt=new A.DataTransfer();dt.items.add(new A.File([blob],'qa-photo.png',{type:'image/png'}));
-  const input=ad.querySelector('#photo-input');input.files=dt.files;await input.onchange({target:input});ad.querySelector('#place-dialog').close();
-  const image=ad.querySelector('.photo-card img');assert(image,'사진이 앨범에 표시되지 않습니다.');image.loading='eager';await image.decode();
-  const photoURL=image.src,revoked=[],revoke=A.URL.revokeObjectURL.bind(A.URL);A.URL.revokeObjectURL=url=>{revoked.push(url);revoke(url);};
-  try{A.dispatchEvent(new A.PageTransitionEvent('pagehide',{persisted:true}));}finally{A.URL.revokeObjectURL=revoke;}
-  assert(!revoked.includes(photoURL),'캐시되는 pagehide가 앨범 URL을 취소했습니다.');
-  const verify=new A.Image();verify.src=photoURL;await verify.decode();assert(verify.naturalWidth===32,'유지된 URL을 다시 디코딩할 수 없습니다.');
-  record('사진 처리와 persisted pagehide 수명주기 시뮬레이션',{decodedWidth:verify.naturalWidth,nativeBFCache:false});
-  out.textContent='PASS — '+results.length+'개 브라우저 회귀 검사\n'+JSON.stringify(results,null,2)+'\n네이티브 BFCache·실제 폰 GPS/카메라/공유는 별도 검증 필요.';
- }catch(error){out.textContent='FAIL — '+error.message+'\n'+JSON.stringify(results,null,2);document.querySelector('#run').disabled=false;}
-};
-</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Historical browser harness — superseded</title>
+</head>
+<body>
+  <main>
+    <h1>Superseded — historical browser harness disabled</h1>
+    <p>This page is a static notice, not an executable test harness.</p>
+    <p>Actual public demo checks use <code>node --test tests/*.test.mjs</code>
+      and synthetic browser fixtures, not real Google OAuth.</p>
+    <p><a href="demo-integration.json">Public demo integration report</a>
+      records the synthetic browser coverage and its limitations; rerun the command above for current unit-test results.</p>
+  </main>
+</body>
+</html>

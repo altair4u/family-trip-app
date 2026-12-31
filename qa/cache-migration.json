@@ -1,0 +1,15 @@
+{
+  "release": "demo-v2",
+  "scope": "Isolated loopback browser origin; synthetic legacy-cache marker only, no user records",
+  "legacyWorkerInitiallyActive": true,
+  "legacyCacheName": "family-trip-shell-qa-legacy",
+  "newCacheName": "family-trip-demo-shell-v2",
+  "newWorkerState": "activated",
+  "newController": true,
+  "legacyCacheRemoved": true,
+  "syntheticDemoCached": true,
+  "legacyMarkerAbsent": true,
+  "cachedAssets": 13,
+  "userJournalOrPhotoDatabasesDeleted": false,
+  "note": "Controller change can precede activation completion. Assertions were taken only after worker.state was activated. This does not verify Google OAuth or real devices."
+}

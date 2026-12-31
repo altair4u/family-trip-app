@@ -1,9 +1,10 @@
 {
-  "offline": true,
-  "width": 390,
-  "days": 13,
-  "progress": "0 / 49",
-  "controller": true,
-  "hasJournal": true,
-  "hasArrival": true
+  "release": "demo-v2",
+  "dataset": "synthetic-only",
+  "scope": "already-open local fixture page",
+  "networkOnline": false,
+  "noteSaved": true,
+  "horizontalOverflow": false,
+  "coldReloadVerified": false,
+  "offlineGoogleLoginSupported": false
 }

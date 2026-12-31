@@ -7,7 +7,7 @@ from urllib.parse import unquote, urlsplit
 
 HOST = '127.0.0.1'
 ROOT = Path(__file__).resolve().parent
-PUBLIC = {'/', '/index.html', '/app.js', '/local-preview.mjs', '/styles.css', '/core.mjs', '/data.mjs', '/sw.js', '/manifest.webmanifest', '/icon.svg', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png'}
+PUBLIC = {'/', '/index.html', '/app.js', '/local-preview.mjs', '/firebase-public.mjs', '/demo-update.mjs', '/styles.css', '/core.mjs', '/data.mjs', '/sw.js', '/manifest.webmanifest', '/icon.svg', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png'}
 
 def is_public(path):
     path = unquote(urlsplit(path).path)

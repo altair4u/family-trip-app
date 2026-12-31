@@ -1,5 +1,14 @@
 :root{--paper:#f7f3e9;--ink:#233d33;--green:#214e40;--muted:#646e61;--line:#d8d8c7;--accent:#c0794e;--white:#fffdf7;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
+.auth-gate{position:fixed;inset:0;background:var(--paper);z-index:9999;display:grid;place-items:center;padding:20px;overflow:auto}
+.login-card{width:min(100%,460px);background:var(--white);padding:28px;border-radius:16px;border:1px solid var(--line);box-shadow:0 12px 32px #233d3315}
+.login-card h1{font-size:28px}.login-card p{font-size:14px}.login-card small{display:block;line-height:1.7;color:var(--muted);font-size:12px}
+.login-card button{width:100%;background:var(--green);color:white;margin:14px 0 2px}
+.demo-notice{border-left:3px solid var(--accent);padding:10px;background:#eeece1;font-size:12px!important;line-height:1.7}
+.demo-session{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;font-size:11px;max-width:55%}
+.demo-session button{font-size:12px;padding:8px 10px}
+@media(max-width:500px){.login-card{padding:22px}.demo-session{max-width:50%}.masthead{gap:8px}.brand{font-size:18px}}
 body{margin:0}
 a{color:var(--green);text-underline-offset:4px}
 button,select,textarea,input{font:inherit}
@@ -48,6 +57,17 @@ section[id]{scroll-margin-top:20px}
 .stop-body p{margin:8px 0;font-size:14px}
 .stop-body .stop-time{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;max-width:100%;margin:0 0 4px;padding:5px 10px;border-radius:8px;background:#214e40;color:#fff;overflow-wrap:anywhere}
 .stop-time strong{min-width:0;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.time-slot{display:inline-block;margin:0 0 4px 8px;padding:5px 9px;border:1px solid var(--line);border-radius:8px;font-size:12px;font-weight:700;vertical-align:middle}
+.dining-search{margin-top:14px;padding:12px;background:#eeece1;border-radius:8px}
+.dining-search small{display:block;color:var(--muted);line-height:1.7;font-size:11px}
+.dining-links{display:flex;flex-wrap:wrap;gap:4px 16px}
+.dining-links a{max-width:100%;overflow-wrap:anywhere}
+.restaurant-list{margin-top:12px;border-top:1px solid var(--line)}
+.restaurant-list summary{min-height:44px;padding:12px 0;cursor:pointer;font-size:13px;font-weight:700;line-height:1.6}
+.restaurant-list ul{padding:0;list-style:none;margin:0}
+.restaurant-card{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0 0 10px;overflow-wrap:anywhere}
+.restaurant-card strong{font-size:15px}.restaurant-card .restaurant-rating{font-weight:700;color:var(--green)}
+.dining-search .dining-disclaimer{font-size:12px;color:var(--muted)}
 .place-open{font-size:23px;justify-content:space-between;gap:12px;border:0;padding:0;text-align:left;background:none}
 .place-open span{font-size:17px;color:var(--accent)}
 .local-name{color:var(--muted);font-size:13px!important}

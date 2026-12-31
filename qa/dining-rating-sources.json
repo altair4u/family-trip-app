@@ -1,0 +1,20 @@
+{
+  "observedOn": "2026-12-31",
+  "scope": "Public restaurant information only. No family itinerary or device location.",
+  "google": [
+    {"id":"caupona","value":4.5,"max":5,"reviewCount":null,"verification":"live-browser","url":"https://www.google.com/maps/search/?api=1&query=Caupona+Pompei+Via+Masseria+Curato+2"},
+    {"id":"nonna-cherubina","value":4.5,"max":5,"reviewCount":null,"verification":"live-browser","url":"https://www.google.com/maps/search/?api=1&query=Osteria+Nonna+Cherubina+Pompei+Via+Andolfi+46"},
+    {"id":"locanda-gesu-vecchio","value":4.7,"max":5,"reviewCount":null,"verification":"live-browser","url":"https://www.google.com/maps/search/?api=1&query=La+Locanda+Gesu+Vecchio+Via+Giovanni+Paladino+26+Napoli"},
+    {"id":"insolito","value":4.6,"max":5,"reviewCount":null,"verification":"live-browser","url":"https://www.google.com/maps/search/?api=1&query=Insolito+La+Pizzeria+Gourmet+Via+Santi+Apostoli+4+Napoli"}
+  ],
+  "web": [
+    {"id":"caupona","provider":"TheFork","value":9.1,"max":10,"reviewCount":806,"verification":"search-snippet","sourceUpdatedOn":null,"url":"https://www.thefork.com/restaurant/caupona-r386783"},
+    {"id":"insolito","provider":"TheFork","value":8.9,"max":10,"reviewCount":1378,"verification":"search-snippet","sourceUpdatedOn":null,"url":"https://www.thefork.com/restaurant/insolito-la-pizzeria-gourmet-r425951"}
+  ],
+  "limitations": [
+    "Google Maps limited view displayed ratings but not total review counts; counts are intentionally null.",
+    "TheFork search results were accessible, but its live page showed a DataDome device check. No bypass attempted. Web scores are explicitly labelled search-result snapshots with unknown update dates.",
+    "Scores are observations, not live rankings, restaurant guarantees, reservations, or confirmation of future opening hours.",
+    "Google and TheFork scales are not combined. Candidates are filtered and sorted only within each source group."
+  ]
+}

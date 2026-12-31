@@ -1,0 +1,14 @@
+{
+  "release": "demo-v2",
+  "scope": "Local browser with actual demo DOM/app/controller and synthetic auth adapter; NOT real Google OAuth",
+  "initiallyHidden": true,
+  "firstMounted": true,
+  "signedOutRootEmpty": true,
+  "accountBNoteBlank": true,
+  "accountARestored": true,
+  "fictionalDays": 4,
+  "publicUnitTestsPassed": 35,
+  "currentTreePrivacyScan": {"checkedFiles":33,"originalHotelNamesChecked":4,"originalDatesChecked":13,"hits":[]},
+  "historyPrivacyScan": "not remediated; requires separate approval",
+  "realGoogleAccountSignInVerified": false
+}
