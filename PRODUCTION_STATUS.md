@@ -1,2 +1,3 @@
-# PRIVATE_PRODUCTION_DATA_READY_FOR_DEPLOYMENT
-Ready.
+# PRIVATE_PRODUCTION_DEPLOYED
+- Real private trip payload populated in Firestore.
+- Production code pushed and GitHub Pages deployment completed successfully.
