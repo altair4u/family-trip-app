@@ -1,0 +1,20 @@
+{
+  "testedAgainst": "actual Firestore backend with real owner Firebase authentication",
+  "before": {
+    "owner": 403,
+    "anonymous": 403,
+    "wrongOwner": 403,
+    "list": 403,
+    "memberProbe": 200
+  },
+  "after": {
+    "owner": 200,
+    "anonymous": 403,
+    "wrongOwner": 403,
+    "list": 403,
+    "memberProbe": 200,
+    "syntheticMarker": true
+  },
+  "noTokensStored": true,
+  "writeDenial": "source-reviewed; no client-write probe performed"
+}

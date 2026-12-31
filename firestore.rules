@@ -1,0 +1,30 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isActiveFamilyMember() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/familyMembers/$(request.auth.uid))
+        && get(/databases/$(database)/documents/familyMembers/$(request.auth.uid)).data.active == true;
+    }
+
+    match /accessTests/familyRead {
+      allow get: if isActiveFamilyMember();
+    }
+
+    match /trips/{tripId} {
+      allow get: if isActiveFamilyMember();
+    }
+
+    // A member may get only their own fixed private-trip document.
+    match /users/{userId}/trips/{tripId} {
+      allow get: if tripId == 'family-2027'
+        && isActiveFamilyMember()
+        && request.auth.uid == userId;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
