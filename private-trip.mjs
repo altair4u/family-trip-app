@@ -131,8 +131,12 @@ export async function loadPrivateTrip({user,signal,fetchImpl=globalThis.fetch,pr
  check(typeof token==='string'&&token.length>0&&token.length<=16384&&!/\s/u.test(token));
  const url=`https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/users/${encodedUid}/trips/family-2027`;
  let response;
- try{response=await fetchImpl(url,{method:'GET',cache:'no-store',credentials:'omit',signal,headers:{Authorization:`Bearer ${token}`}});}catch{abortIfNeeded(signal);throw failure('network');}
- abortIfNeeded(signal);
+ try{
+  response=await fetchImpl(url,{method:'GET',cache:'no-store',credentials:'omit',signal,headers:{Authorization:`Bearer ${token}`}});
+ }catch{
+  abortIfNeeded(signal);
+  throw failure('network');
+ }abortIfNeeded(signal);
  if(!response?.ok)throw failure(response?.status===404?'missing':response?.status===403?'forbidden':response?.status===401?'signed-out':'network');
  let document;
  try{document=await response.json();}catch{abortIfNeeded(signal);throw failure('invalid');}
