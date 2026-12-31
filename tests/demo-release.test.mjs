@@ -22,9 +22,9 @@ test('demo shell removes API-key entry and localhost iframe and isolates demo jo
 
 test('demo upgrade bypasses legacy asset caches and registers a demo-only offline shell',async()=>{
  const html=await read('index.html'),sw=await read('sw.js');
- assert.match(html,/local-preview\.mjs\?v=demo-v2/);assert.match(html,/styles\.css\?v=demo-v2/);
- assert.match(html,/demo-update\.mjs\?v=demo-v2/);
- assert.match(sw,/family-trip-demo-shell-v2/);assert.match(sw,/skipWaiting/);
- assert.match(sw,/firebase-public\.mjs\?v=demo-v2/);
+ assert.match(html,/local-preview\.mjs\?v=private-v1/);assert.match(html,/styles\.css\?v=private-v1/);
+ assert.match(html,/demo-update\.mjs\?v=private-v1/);
+ assert.match(sw,/family-trip-private-shell-v1/);assert.match(sw,/skipWaiting/);
+ assert.match(sw,/firebase-public\.mjs\?v=private-v1/);
  assert.match(sw,/family-trip-shell-/);
 });

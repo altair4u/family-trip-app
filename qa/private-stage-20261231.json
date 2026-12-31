@@ -1,0 +1,44 @@
+{
+  "stage": "local private-data integration verified; independent review passed; backend and deployment blocked",
+  "syntheticBrowserFixtureOnly": true,
+  "focusedNodeTestsPassed": 35,
+  "pythonAllowlistTestsPassed": 2,
+  "dynamicTitle": true,
+  "dateOptions": 4,
+  "currentDayCards": 2,
+  "hotelOverviewVisible": true,
+  "unknownFlightTimeLabelVisible": true,
+  "dayNoteSavedInIsolatedNamespace": true,
+  "viewportWidth": 390,
+  "documentWidth": 390,
+  "actualOwnerOAuthVerified": false,
+  "actualBackendAuthorizationVerified": false,
+  "realDataUploaded": false,
+  "deployed": false,
+  "nodeTestsPassed": 55,
+  "sourceDatasetValidatedLocally": {
+    "days": 13,
+    "stops": 53,
+    "places": 51,
+    "sources": 44,
+    "hotels": 4,
+    "flights": 3
+  },
+  "syntheticIntegratedAuthLoaderMountLogoutPassed": true,
+  "actualSignedOutSdkBootstrapPassed": true,
+  "serviceWorker": {
+    "activated": true,
+    "legacyRemoved": true,
+    "unrelatedPreserved": true,
+    "codeAssetsCached": 13,
+    "tripDataModuleCached": false,
+    "crossOriginAssetCached": false
+  },
+  "publicBoundary": {
+    "checkedTextFiles": 42,
+    "matches": []
+  },
+  "placeIdPersistenceRegressionFixed": true,
+  "sourceDatasetValidatedAfterFix": true,
+  "independentReview": "passed after targeted regression fix; no security or logic concerns; local scope only"
+}

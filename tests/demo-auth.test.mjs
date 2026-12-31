@@ -334,7 +334,7 @@ test('public Firebase config matches the intentionally public login-test config'
 test('every local browser module bypasses legacy unversioned service-worker cache', async () => {
   const source=await readFile(new URL('../local-preview.mjs',import.meta.url),'utf8');
   const imports=[...source.matchAll(/(?:from\s*|import\s*\()(['"])(\.\/[^'"]+)\1/g)].map(match=>match[2]);
-  assert.deepEqual(imports.sort(),['./app.js?v=demo-v2','./core.mjs?v=demo-v2','./data.mjs?v=demo-v2','./firebase-public.mjs?v=demo-v2'].sort());
+  assert.deepEqual(imports.sort(),['./app.js?v=private-v1','./core.mjs?v=private-v1','./data.mjs?v=private-v1','./firebase-public.mjs?v=private-v1','./private-trip.mjs?v=private-v1'].sort());
   assert.doesNotMatch(source,/serviceWorker\.register/,'parent owns early SW migration');
 });
 

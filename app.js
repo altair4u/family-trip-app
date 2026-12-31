@@ -59,7 +59,7 @@ export function plotPoints(places){const p=places.map((p,i)=>({...p,index:i+1}))
 export function handlePageHide(event,stopGPS,urls,revoke=url=>URL.revokeObjectURL(url)){stopGPS();if(!event.persisted)urls.forEach(revoke);}
 // Synchronous mount only; the caller owns authorization and data loading.
 // Returned clear cancels async work and clears rendered private content.
-// Public synthetic demo integration only; never publish private family data here.
+// Data arrives only after caller authorization; no private trip is bundled in this module.
 export function mountPrivateApp({TRIP,DAYS,PLACES,SOURCES},core,{signal:parentSignal,storageNamespace='family-trip-demo-v2'}={}){
  if(parentSignal?.aborted)throw new DOMException('Private mount ended','AbortError');
  const controller=new AbortController(),signal=controller.signal;
@@ -77,11 +77,13 @@ export function mountPrivateApp({TRIP,DAYS,PLACES,SOURCES},core,{signal:parentSi
  const {arrivalStatus,nearbyPlaces,validateBackup,serializeBackup,parseBackup,BACKUP_MAX_BYTES,mapsSearchUrl,mapsLegUrl,mapsRouteUrl,routeSegments,chooseDay,summarizeProgress}=core;
  const places=Array.isArray(PLACES)?Object.fromEntries(PLACES.map(p=>[p.id,p])):PLACES;
  const sources=Array.isArray(SOURCES)?SOURCES:Object.values(SOURCES);
+ $('trip-title').textContent=TRIP.title||'나의 여행 수첩';
+ $('trip-dates').textContent=`${TRIP.startDate} — ${TRIP.endDate} · ${DAYS.length}일 · 현지 시각 기준`;
  const e=escapeHTML;let journal={version:1,missions:{},notes:{}},storageReady=true,selected=chooseDay(DAYS),watch=null,position=null,active=null,dbPromise=null,urls=[];
  signal.addEventListener('abort',()=>{
   urls.splice(0).forEach(url=>URL.revokeObjectURL(url));
   const dialog=$('place-dialog');if(dialog?.open)dialog.close();
-  for(const id of ['trip-reference','sources','day-selector','progress','day-summary','route-plot','itinerary','place-detail','photo-grid','gps-status','gps-quick-status','gps-hint','notice']){
+  for(const id of ['trip-title','trip-dates','trip-reference','sources','day-selector','progress','day-summary','route-plot','itinerary','place-detail','photo-grid','gps-status','gps-quick-status','gps-hint','notice']){
    const node=$(id);if(node)node.innerHTML='';
   }
   const note=$('day-note');if(note)note.value='';
@@ -162,9 +164,9 @@ export function mountPrivateApp({TRIP,DAYS,PLACES,SOURCES},core,{signal:parentSi
   if(signal?.aborted)throw new DOMException('Private mount ended','AbortError');
   albumController?.abort();albumController=new AbortController();const owner=albumController.signal;
   urls.forEach(URL.revokeObjectURL);urls=[];$('photo-grid').replaceChildren();if(!photos.length){$('photo-grid').innerHTML='<div class="empty-album">아직 빈 페이지예요.<br>장소의 이야기에서 사진을 남겨 보세요.</div>';return;}photos.sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).forEach(p=>{const url=URL.createObjectURL(p.blob);urls.push(url);const card=document.createElement('article');card.className='photo-card';card.innerHTML=`<img src="${url}" alt="${e(places[p.placeId]?.name||'여행')} 가족 사진" loading="lazy"><h3>${e(places[p.placeId]?.name||p.placeId)}</h3><small>${e(p.createdAt.slice(0,10))}</small><div class="photo-actions"><button data-action="download">사진 저장</button><button data-action="share">공유</button><button data-action="delete">삭제</button></div>`;bindOwned(card,'onclick',async ev=>{const action=ev.target.dataset.action;try{if(action==='download')download(p.blob,`trip-${p.placeId}-${p.id}.jpg`);if(action==='share'){const file=new File([p.blob],`trip-${p.id}.jpg`,{type:'image/jpeg'});if(navigator.canShare?.({files:[file]}))await navigator.share({files:[file],title:places[p.placeId]?.name||'여행 사진'});else {download(p.blob,file.name);notice('파일 공유 미지원: 사진 다운로드를 시작했습니다.');}}if(action==='delete'&&confirm('이 기기의 사진을 삭제할까요?')){await photoStore('readwrite',s=>s.delete(p.id));await album();notice('사진을 삭제했습니다.');}}catch(err){if(err.name!=='AbortError')report(err);}},owner);$('photo-grid').append(card);});}
- bindNavigation('export-backup','onclick',()=>{try{if(!storageReady)throw Error('저장 기록을 읽지 못해 빈 백업으로 덮어쓰지 않습니다.');download(new Blob([serializeBackup(journal)],{type:'application/json'}),'family-trip-demo-backup.json');notice('미션·메모 백업 다운로드를 시작했습니다. 사진은 앨범에서 별도 저장하세요.');}catch(err){report(err);}});
+ bindNavigation('export-backup','onclick',()=>{try{if(!storageReady)throw Error('저장 기록을 읽지 못해 빈 백업으로 덮어쓰지 않습니다.');download(new Blob([serializeBackup(journal)],{type:'application/json'}),'family-trip-backup.json');notice('미션·메모 백업 다운로드를 시작했습니다. 사진은 앨범에서 별도 저장하세요.');}catch(err){report(err);}});
  bindNavigation('import-backup','onchange',async ev=>{try{const file=ev.target.files[0];if(!file)return;if(file.size>BACKUP_MAX_BYTES)throw Error('백업은 UTF-8 2,000,000바이트 이하여야 합니다.');const text=await file.text();if(signal?.aborted)return;const clean=parseBackup(text);if(!confirm('현재 미션·메모를 백업 내용으로 바꿀까요? 사진은 유지됩니다.'))return;if(signal?.aborted)return;persist(clean,true);render();if(active&&$('place-dialog').open)detail(active);notice('검증된 미션·메모를 불러왔습니다.');}catch(err){report(err);}finally{if(!signal?.aborted)ev.target.value='';}});
- function network(){$('network').textContent=navigator.onLine?'온라인 · 지도는 외부에서 열림':'오프라인 · 저장된 수첩 사용 중';}window.addEventListener('online',network,{signal});window.addEventListener('offline',network,{signal});network();render();album().catch(err=>{if(signal?.aborted)return;$('photo-grid').textContent='사진 보관함을 열 수 없습니다. 브라우저 저장 권한을 확인해 주세요.';console.warn(err);});
+ function network(){$('network').textContent=navigator.onLine?'온라인 · 지도는 외부에서 열림':'오프라인 · 열린 화면에서만 기록 가능';}window.addEventListener('online',network,{signal});window.addEventListener('offline',network,{signal});network();render();album().catch(err=>{if(signal?.aborted)return;$('photo-grid').textContent='사진 보관함을 열 수 없습니다. 브라우저 저장 권한을 확인해 주세요.';console.warn(err);});
  if('serviceWorker' in navigator&&!signal?.aborted){navigator.serviceWorker.register('./sw.js').then(reg=>{if(signal?.aborted)return;const offer=()=>{if(signal?.aborted||!reg.waiting)return;$('update-app').hidden=false;$('update-app').onclick=()=>{if(!signal?.aborted)reg.waiting?.postMessage({type:'SKIP_WAITING'});};};offer();reg.addEventListener('updatefound',()=>{if(!signal?.aborted)reg.installing?.addEventListener('statechange',offer,{signal});},{signal});let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!signal?.aborted&&!refreshing){refreshing=true;location.reload();}},{signal});}).catch(()=>notice('오프라인 설치를 완료하지 못했습니다. 온라인에서 다시 열어 주세요.'));}
  return clear;
  } catch (error) {

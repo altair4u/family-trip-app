@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "여행 수첩 · 공개 시연",
-  "short_name": "시연 수첩",
+  "name": "나의 여행 수첩",
+  "short_name": "여행 수첩",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
@@ -28,5 +28,5 @@
       "purpose": "any maskable"
     }
   ],
-  "description": "실제 가족 정보가 없는 합성 여행 수첩 데모"
+  "description": "본인 계정의 보호된 여행 자료와 기기 내 미션·메모·사진 수첩"
 }

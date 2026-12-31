@@ -1,7 +1,7 @@
-import {firebasePublicConfig} from './firebase-public.mjs?v=demo-v2';
+import {firebasePublicConfig} from './firebase-public.mjs?v=private-v1';
 
-// Public synthetic demo only. The login UI is not server authorization.
-export function createDemoController(auth, sdk, load, mount, nodes) {
+// Authentication controls mounting; the backend independently enforces owner access.
+export function createDemoController(auth, sdk, load, mount, nodes, {privateTrip = false} = {}) {
   const shellMarkup = typeof nodes.main.innerHTML === 'string' ? nodes.main.innerHTML : '';
   let uid = null, generation = 0, abort = null, clear = null;
   let disposed = false, popupBusy = false, signingOut = false, operation = 0, retryAllowed = false;
@@ -32,7 +32,7 @@ export function createDemoController(auth, sdk, load, mount, nodes) {
     if (disposed) return;
     if (!user) {
       resetMount(); uid = null;
-      gate('Google 로그인으로 공개 데모를 체험하세요.');
+      gate(privateTrip ? 'Google 로그인 후 본인 계정의 여행 자료를 확인하세요.' : 'Google 로그인으로 공개 데모를 체험하세요.');
       return;
     }
     if (signingOut || auth.currentUser?.uid !== user.uid) return;
@@ -42,15 +42,15 @@ export function createDemoController(auth, sdk, load, mount, nodes) {
     const ticket = generation, expectedUid = user.uid;
     const controller = new AbortController();
     abort = controller;
-    gate('공개 데모를 불러오는 중…', {retry:false,session:true});
+    gate(privateTrip ? '보호된 여행 자료를 불러오는 중…' : '공개 데모를 불러오는 중…', {retry:false,session:true});
     nodes.user.textContent = user.displayName || 'Google 사용자';
     const current = () => !disposed && ticket === generation && auth.currentUser?.uid === expectedUid;
     try {
-      const [data, core] = await load();
+      const [data, core] = await load({user, signal:controller.signal});
       if (!current()) return;
       // Restore the trusted static shell, never a previous user's rendered DOM.
       nodes.main.innerHTML = shellMarkup;
-      const cleanup = mount(data, core, {signal:controller.signal, storageNamespace:'family-trip-demo-v2-'+encodeURIComponent(expectedUid)});
+      const cleanup = mount(data, core, {signal:controller.signal, storageNamespace:(privateTrip ? 'family-trip-private-v1-' : 'family-trip-demo-v2-')+encodeURIComponent(expectedUid)});
       if (typeof cleanup !== 'function') throw new Error('Synchronous cleanup required');
       // A mount can itself trigger an auth transition synchronously.
       if (!current()) { cleanup(); return; }
@@ -61,11 +61,11 @@ export function createDemoController(auth, sdk, load, mount, nodes) {
       nodes.logout.disabled = false;
       retryAllowed = false;
       nodes.login.disabled = true;
-      nodes.status.textContent = '공개 데모 · 실제 가족 일정이 아닙니다.';
+      nodes.status.textContent = privateTrip ? '본인 계정의 보호된 여행 자료 · 기록과 사진은 이 기기에만 저장됩니다.' : '공개 데모 · 실제 가족 일정이 아닙니다.';
     } catch {
       if (!current()) return;
       resetMount(); uid = null;
-      gate('데모를 열지 못했습니다. 다시 시도해 주세요.', {session:true});
+      gate(privateTrip ? '여행 자료를 열지 못했습니다. 자료 등록·계정 권한·인터넷 연결을 확인하고 다시 시도해 주세요.' : '데모를 열지 못했습니다. 다시 시도해 주세요.', {session:true});
     }
   }
 
@@ -112,7 +112,7 @@ export function createDemoController(auth, sdk, load, mount, nodes) {
       await sdk.signOut(auth);
       if (disposed) return;
       signingOut = false;
-      gate('로그아웃했습니다. 공개 데모를 다시 체험할 수 있습니다.');
+      gate(privateTrip ? '로그아웃했습니다. 여행 자료는 로그인 후 확인할 수 있습니다.' : '로그아웃했습니다. 공개 데모를 다시 체험할 수 있습니다.');
     } catch {
       if (disposed) return;
       signingOut = false;
@@ -125,7 +125,7 @@ export function createDemoController(auth, sdk, load, mount, nodes) {
       disposed = true; ++operation;
       unsubscribe(); resetMount(); uid = null;
       nodes.login.onclick = nodes.logout.onclick = null;
-      gate('데모가 종료되었습니다.', {retry:false});
+      gate(privateTrip ? '여행 수첩이 종료되었습니다.' : '데모가 종료되었습니다.', {retry:false});
     }
   };
 }
@@ -134,10 +134,10 @@ const boots = new WeakMap();
 const importBrowserSdk = () => Promise.all([
   import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
   import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'),
-  import('./app.js?v=demo-v2')
+  import('./app.js?v=private-v1')
 ]);
 
-export function bootDemo({document: doc = globalThis.document, importSdk = importBrowserSdk} = {}) {
+export function bootDemo({document: doc = globalThis.document, importSdk = importBrowserSdk, privateTrip = false} = {}) {
   if (!doc) return Promise.resolve(null);
   if (boots.has(doc)) return boots.get(doc);
   const nodes = {
@@ -167,8 +167,10 @@ export function bootDemo({document: doc = globalThis.document, importSdk = impor
         });
       }
       return createDemoController(auth, sdk,
-        () => Promise.all([import('./data.mjs?v=demo-v2'), import('./core.mjs?v=demo-v2')]),
-        appModule.mountPrivateApp, nodes);
+        ({user, signal}) => Promise.all([privateTrip
+          ? import('./private-trip.mjs?v=private-v1').then(module => module.loadPrivateTrip({user, signal}))
+          : import('./data.mjs?v=private-v1'), import('./core.mjs?v=private-v1')]),
+        appModule.mountPrivateApp, nodes, {privateTrip});
     } catch {
       if (nodes.main) {nodes.main.hidden = true;nodes.main.replaceChildren();}
       if (nodes.logout) nodes.logout.hidden = true;
@@ -182,10 +184,14 @@ export function bootDemo({document: doc = globalThis.document, importSdk = impor
   return task;
 }
 
+export function bootPrivateTrip(options = {}) {
+  return bootDemo({...options, privateTrip:true});
+}
+
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {void bootDemo();}, {once:true});
+    document.addEventListener('DOMContentLoaded', () => {void bootPrivateTrip();}, {once:true});
   } else {
-    void bootDemo();
+    void bootPrivateTrip();
   }
 }
